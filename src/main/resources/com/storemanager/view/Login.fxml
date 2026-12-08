@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="20" styleClass="login-root"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanager.controller.LoginController">
+    <padding>
+        <Insets top="36" right="36" bottom="36" left="36"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="18" styleClass="login-card" maxWidth="380">
+        <padding>
+            <Insets top="36" right="32" bottom="36" left="32"/>
+        </padding>
+
+        <VBox alignment="CENTER" spacing="6">
+            <Label text="STOREMANAGER" styleClass="login-brand"/>
+            <Label text="Hệ Thống Quản Lý Cửa Hàng" styleClass="login-title"/>
+            <Label text="Đăng nhập để tiếp tục làm việc" styleClass="login-subtitle"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Tên đăng nhập" styleClass="field-label"/>
+            <TextField fx:id="txtUsername" promptText="Nhập tên đăng nhập (vd: admin)" styleClass="input-field"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Mật khẩu" styleClass="field-label"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <StackPane HBox.hgrow="ALWAYS">
+                    <PasswordField fx:id="txtPassword" promptText="Nhập mật khẩu" styleClass="input-field"/>
+                    <TextField fx:id="txtPasswordVisible" promptText="Nhập mật khẩu" styleClass="input-field"
+                               visible="false" managed="false"/>
+                </StackPane>
+                <ToggleButton fx:id="btnTogglePassword" text="Hiện" onAction="#handleTogglePassword"
+                              styleClass="btn-secondary" minWidth="60"/>
+            </HBox>
+        </VBox>
+
+        <Button fx:id="btnLogin" text="Đăng nhập" onAction="#handleLogin"
+                maxWidth="Infinity" styleClass="btn-primary"/>
+    </VBox>
+</VBox>

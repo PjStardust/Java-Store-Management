@@ -1,0 +1,20 @@
+# Maven build output
+target/
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Generated invoices & local prompt/script files
+invoices/
+prompts-xay-dung-app.txt
+run-app.bat

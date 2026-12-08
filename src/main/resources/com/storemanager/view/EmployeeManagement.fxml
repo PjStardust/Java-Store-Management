@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanager.controller.EmployeeController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Top Search Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <TextField fx:id="txtSearch" promptText="Tìm kiếm theo họ tên, username hoặc SĐT..." prefWidth="320"/>
+        <Button text="Tìm kiếm" onAction="#handleSearch" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Thêm mới" onAction="#handleNew" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- TableView -->
+    <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <Label text="Danh sách nhân viên" styleClass="section-title"/>
+        <TableView fx:id="tblEmployees" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="Mã NV" prefWidth="70"/>
+                <TableColumn fx:id="colFullName" text="Họ tên" prefWidth="190"/>
+                <TableColumn fx:id="colUsername" text="Username" prefWidth="130"/>
+                <TableColumn fx:id="colPassword" text="Mật khẩu" prefWidth="115"/>
+                <TableColumn fx:id="colPhone" text="SĐT" prefWidth="115"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                <TableColumn fx:id="colRole" text="Vai trò" prefWidth="110"/>
+                <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="Không có dữ liệu nhân viên"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Bottom Form -->
+    <VBox spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+        <Label fx:id="lblFormTitle" text="Thông tin nhân viên (Thêm mới)" styleClass="section-title"/>
+
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="105"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="250"/>
+                <ColumnConstraints prefWidth="105"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="250"/>
+            </columnConstraints>
+
+            <Label text="Họ tên *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtFullName" promptText="Nhập họ tên" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Username *" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtUsername" promptText="Nhập tên đăng nhập" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+            <Label text="Mật khẩu *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtPassword" promptText="Nhập mật khẩu" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="SĐT" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtPhone" promptText="Số điện thoại" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+            <Label text="Email" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtEmail" promptText="Email" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Vai trò *" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="cbRole" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+            <Label text="Trạng thái" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <CheckBox fx:id="chkActive" text="Đang hoạt động" selected="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="btnAdd" text="Thêm nhân viên" onAction="#handleAdd" styleClass="btn-success"/>
+            <Button fx:id="btnUpdate" text="Cập nhật" onAction="#handleUpdate" styleClass="btn-primary"/>
+            <Button fx:id="btnDelete" text="Xóa" onAction="#handleDelete" styleClass="btn-danger"/>
+            <Button text="Làm mới" onAction="#handleNew" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

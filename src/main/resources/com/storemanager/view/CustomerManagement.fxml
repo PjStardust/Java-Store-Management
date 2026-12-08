@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanager.controller.CustomerController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Top Search Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <TextField fx:id="txtSearch" promptText="Tìm kiếm khách hàng theo tên hoặc SĐT..." prefWidth="320"/>
+        <Button text="Tìm kiếm" onAction="#handleSearch" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Xem lịch sử mua hàng" onAction="#handleViewHistory" styleClass="btn-secondary"/>
+        <Button text="+ Thêm mới" onAction="#handleNew" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- TableView -->
+    <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <Label text="Danh sách khách hàng" styleClass="section-title"/>
+        <TableView fx:id="tblCustomers" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="Mã KH" prefWidth="75"/>
+                <TableColumn fx:id="colFullName" text="Họ tên" prefWidth="210"/>
+                <TableColumn fx:id="colPhone" text="SĐT" prefWidth="130"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="210"/>
+                <TableColumn fx:id="colAddress" text="Địa chỉ" prefWidth="330"/>
+            </columns>
+            <placeholder>
+                <Label text="Không có dữ liệu khách hàng"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Bottom Form -->
+    <VBox spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+        <Label fx:id="lblFormTitle" text="Thông tin khách hàng (Thêm mới)" styleClass="section-title"/>
+
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="100"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="250"/>
+                <ColumnConstraints prefWidth="100"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="250"/>
+            </columnConstraints>
+
+            <Label text="Họ tên *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtFullName" promptText="Nhập họ tên khách hàng" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="SĐT" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtPhone" promptText="Số điện thoại" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+            <Label text="Email" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtEmail" promptText="Email" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Địa chỉ" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtAddress" promptText="Địa chỉ liên hệ" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        </GridPane>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="btnAdd" text="Thêm khách hàng" onAction="#handleAdd" styleClass="btn-success"/>
+            <Button fx:id="btnUpdate" text="Cập nhật" onAction="#handleUpdate" styleClass="btn-primary"/>
+            <Button fx:id="btnDelete" text="Xóa" onAction="#handleDelete" styleClass="btn-danger"/>
+            <Button text="Làm mới" onAction="#handleNew" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>

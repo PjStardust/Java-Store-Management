@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanager.controller.ReportController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Date Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <Label text="Từ ngày:" styleClass="field-label"/>
+        <DatePicker fx:id="dpFromDate" prefWidth="150"/>
+        <Label text="Đến ngày:" styleClass="field-label"/>
+        <DatePicker fx:id="dpToDate" prefWidth="150"/>
+        <Button text="Xem thống kê" onAction="#handleLoadReport" styleClass="btn-primary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Xuất PDF" onAction="#handleExportPdf" styleClass="btn-danger"/>
+        <Button text="Xuất Excel" onAction="#handleExportExcel" styleClass="btn-success"/>
+    </HBox>
+
+    <!-- Tabs -->
+    <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab fx:id="tabRevenue" text="DOANH THU">
+            <VBox spacing="14">
+                <padding>
+                    <Insets top="16" right="0" bottom="0" left="0"/>
+                </padding>
+
+                <HBox spacing="20">
+                    <VBox spacing="6" styleClass="stat-card, stat-card-green" HBox.hgrow="ALWAYS">
+                        <Label text="Tổng doanh thu trong kỳ" styleClass="stat-label"/>
+                        <Label fx:id="lblTotalRevenue" text="0 đ" styleClass="stat-value"/>
+                    </VBox>
+                    <VBox spacing="6" styleClass="stat-card, stat-card-blue" HBox.hgrow="ALWAYS">
+                        <Label text="Số lượng hóa đơn" styleClass="stat-label"/>
+                        <Label fx:id="lblInvoiceCount" text="0" styleClass="stat-value"/>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="14" right="16" bottom="14" left="16"/>
+                    </padding>
+                    <Label text="Danh sách hóa đơn" styleClass="section-title"/>
+                    <TableView fx:id="tblInvoices" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colInvId" text="Mã HĐ" prefWidth="80"/>
+                            <TableColumn fx:id="colInvDate" text="Ngày lập" prefWidth="160"/>
+                            <TableColumn fx:id="colInvCustomer" text="Khách hàng" prefWidth="210"/>
+                            <TableColumn fx:id="colInvEmployee" text="NV bán" prefWidth="180"/>
+                            <TableColumn fx:id="colInvTotal" text="Tổng tiền" prefWidth="150"/>
+                            <TableColumn fx:id="colInvPayment" text="PT thanh toán" prefWidth="140"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Không có hóa đơn trong khoảng thời gian đã chọn"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="tabSummary" text="TỔNG HỢP">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="20" right="0" bottom="0" left="0"/>
+                </padding>
+
+                <HBox spacing="20">
+                    <VBox spacing="8" styleClass="stat-card, stat-card-green" HBox.hgrow="ALWAYS">
+                        <Label text="Tổng doanh thu" styleClass="stat-label"/>
+                        <Label fx:id="lblSumRevenue" text="0 đ" styleClass="stat-value"/>
+                        <Label text="Tổng tiền bán hàng trong kỳ" styleClass="stat-hint"/>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="stat-card, stat-card-amber" HBox.hgrow="ALWAYS">
+                        <Label text="Tổng chi phí nhập hàng" styleClass="stat-label"/>
+                        <Label fx:id="lblSumImport" text="0 đ" styleClass="stat-value"/>
+                        <Label text="Tổng giá trị phiếu nhập trong kỳ" styleClass="stat-hint"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <VBox spacing="8" styleClass="stat-card, stat-card-blue" HBox.hgrow="ALWAYS">
+                        <Label text="Lợi nhuận ước tính" styleClass="stat-label"/>
+                        <Label fx:id="lblEstimatedProfit" text="0 đ" styleClass="stat-value"/>
+                        <Label text="= Tổng doanh thu - Tổng nhập hàng" styleClass="stat-hint"/>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="stat-card, stat-card-blue" HBox.hgrow="ALWAYS">
+                        <Label text="Số khách hàng mới trong kỳ" styleClass="stat-label"/>
+                        <Label fx:id="lblNewCustomers" text="0" styleClass="stat-value"/>
+                        <Label text="Khách hàng đăng ký mới trong khoảng thời gian" styleClass="stat-hint"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="tabProductTax" text="XUẤT / NHẬP &amp; THUẾ">
+            <VBox spacing="14">
+                <padding>
+                    <Insets top="16" right="0" bottom="0" left="0"/>
+                </padding>
+
+                <HBox spacing="16">
+                    <VBox spacing="6" styleClass="stat-card, stat-card-green" HBox.hgrow="ALWAYS">
+                        <Label text="Tổng bán ra (Đầu ra)" styleClass="stat-label"/>
+                        <Label fx:id="lblTaxTotalSold" text="0 đ" styleClass="stat-value"/>
+                        <Label fx:id="lblTaxOutputVat" text="Thuế GTGT đầu ra: 0 đ" styleClass="stat-hint"/>
+                    </VBox>
+
+                    <VBox spacing="6" styleClass="stat-card, stat-card-amber" HBox.hgrow="ALWAYS">
+                        <Label text="Tổng nhập vào (Đầu vào)" styleClass="stat-label"/>
+                        <Label fx:id="lblTaxTotalImport" text="0 đ" styleClass="stat-value"/>
+                        <Label fx:id="lblTaxInputVat" text="Thuế GTGT đầu vào: 0 đ" styleClass="stat-hint"/>
+                    </VBox>
+
+                    <VBox spacing="6" styleClass="stat-card, stat-card-blue" HBox.hgrow="ALWAYS">
+                        <Label text="Thuế GTGT phải nộp ước tính" styleClass="stat-label"/>
+                        <Label fx:id="lblTaxNetPayable" text="0 đ" styleClass="stat-value"/>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Thuế suất:" styleClass="field-label"/>
+                            <ComboBox fx:id="cbVatRate" prefWidth="95"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="14" right="16" bottom="14" left="16"/>
+                    </padding>
+                    <Label text="Bảng kê mặt hàng bán ra và nhập vào (Nhấn Xuất PDF / Excel phía trên để xuất bảng kê thuế)"
+                           styleClass="section-title"/>
+                    <TableView fx:id="tblProductTax" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTaxProdId" text="Mã SP" prefWidth="70"/>
+                            <TableColumn fx:id="colTaxProdName" text="Tên mặt hàng" prefWidth="230"/>
+                            <TableColumn fx:id="colTaxCategory" text="Danh mục" prefWidth="140"/>
+                            <TableColumn fx:id="colTaxSoldQty" text="SL bán ra" prefWidth="85"/>
+                            <TableColumn fx:id="colTaxSoldAmount" text="Giá trị bán ra" prefWidth="135"/>
+                            <TableColumn fx:id="colTaxImpQty" text="SL nhập vào" prefWidth="90"/>
+                            <TableColumn fx:id="colTaxImpAmount" text="Giá trị nhập vào" prefWidth="135"/>
+                            <TableColumn fx:id="colTaxDiff" text="Chênh lệch" prefWidth="135"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Không có dữ liệu xuất / nhập mặt hàng trong khoảng thời gian đã chọn"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

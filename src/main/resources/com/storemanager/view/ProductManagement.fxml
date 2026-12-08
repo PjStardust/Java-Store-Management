@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanager.controller.ProductController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Top Search & Filter Bar -->
+    <HBox alignment="CENTER_LEFT" spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <TextField fx:id="txtSearch" promptText="Tìm kiếm sản phẩm theo tên..." prefWidth="280"/>
+        <ComboBox fx:id="cbFilterCategory" prefWidth="200" promptText="Lọc theo danh mục"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Quản lý danh mục" onAction="#handleOpenCategoryDialog" styleClass="btn-secondary"/>
+        <Button text="+ Thêm mới" onAction="#handleNewProduct" styleClass="btn-primary"/>
+    </HBox>
+
+    <!-- Product Table -->
+    <VBox spacing="10" styleClass="panel" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="14" right="16" bottom="14" left="16"/>
+        </padding>
+        <Label text="Danh sách sản phẩm" styleClass="section-title"/>
+        <TableView fx:id="tblProducts" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="Mã SP" prefWidth="75"/>
+                <TableColumn fx:id="colName" text="Tên sản phẩm" prefWidth="280"/>
+                <TableColumn fx:id="colCategory" text="Danh mục" prefWidth="160"/>
+                <TableColumn fx:id="colPrice" text="Giá bán" prefWidth="140"/>
+                <TableColumn fx:id="colStock" text="Tồn kho" prefWidth="100"/>
+                <TableColumn fx:id="colDescription" text="Mô tả" prefWidth="240"/>
+            </columns>
+            <placeholder>
+                <Label text="Không tìm thấy sản phẩm nào"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Bottom Add / Edit Form -->
+    <VBox spacing="12" styleClass="panel">
+        <padding>
+            <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+        <Label fx:id="lblFormTitle" text="Thông tin sản phẩm (Thêm mới)" styleClass="section-title"/>
+
+        <GridPane hgap="16" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="260"/>
+                <ColumnConstraints prefWidth="110"/>
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="260"/>
+            </columnConstraints>
+
+            <Label text="Tên sản phẩm *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtName" promptText="Nhập tên sản phẩm" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Danh mục *" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="cbCategory" maxWidth="Infinity" promptText="Chọn danh mục" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+            <Label text="Giá bán (VNĐ) *" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtPrice" promptText="Ví dụ: 25000" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Số lượng tồn *" styleClass="field-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtStock" promptText="Ví dụ: 50" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+            <Label text="Mô tả" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextArea fx:id="txtDescription" prefRowCount="2" promptText="Mô tả ngắn về sản phẩm..."
+                      GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2"/>
+        </GridPane>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button fx:id="btnAdd" text="Thêm sản phẩm" onAction="#handleAdd" styleClass="btn-success"/>
+            <Button fx:id="btnUpdate" text="Cập nhật" onAction="#handleUpdate" styleClass="btn-primary"/>
+            <Button fx:id="btnDelete" text="Xóa" onAction="#handleDelete" styleClass="btn-danger"/>
+            <Button text="Làm mới" onAction="#handleNewProduct" styleClass="btn-secondary"/>
+        </HBox>
+    </VBox>
+</VBox>
